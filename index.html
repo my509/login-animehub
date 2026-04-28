@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime Login Pro</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:url("https://i.postimg.cc/tg74T4yB/IMG-0032.jpg") no-repeat center center/cover;
+}
+
+/* lớp tối */
+.overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(5px);
+}
+
+/* box chính */
+.container{
+    position:relative;
+    width:370px;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 25px rgba(0,255,255,0.4);
+    z-index:2;
+    color:white;
+    animation:fade 1s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.avatar{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    border:3px solid cyan;
+    display:block;
+    margin:0 auto 15px;
+    box-shadow:0 0 20px cyan;
+}
+
+.title{
+    text-align:center;
+    margin-bottom:20px;
+    font-size:28px;
+}
+
+.input-box{
+    margin:12px 0;
+}
+
+.input-box input{
+    width:100%;
+    padding:12px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    font-size:15px;
+}
+
+.input-box input::placeholder{
+    color:#ddd;
+}
+
+.btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    margin-top:10px;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    background:linear-gradient(45deg,#00dbde,#fc00ff);
+    color:white;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.03);
+    box-shadow:0 0 15px cyan;
+}
+
+.switch{
+    text-align:center;
+    margin-top:15px;
+    cursor:pointer;
+    color:#ddd;
+}
+
+.switch:hover{
+    color:white;
+}
+
+.message{
+    text-align:center;
+    margin-top:10px;
+    font-size:14px;
+}
+
+.success{
+    color:#00ffae;
+}
+
+.error{
+    color:#ff6b6b;
+}
+
+/* hiệu ứng sao */
+.stars{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    animation:move linear infinite;
+}
+
+@keyframes move{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+
+    <img src="https://i.postimg.cc/tg74T4yB/IMG-0032.jpg" class="avatar">
+
+    <div class="title" id="formTitle">Đăng nhập</div>
+
+    <!-- LOGIN -->
+    <div id="loginForm">
+
+        <div class="input-box">
+            <input type="text" id="loginUser" placeholder="Tên đăng nhập">
+        </div>
+
+        <div class="input-box">
+            <input type="password" id="loginPass" placeholder="Mật khẩu">
+        </div>
+
+        <button class="btn" onclick="login()">Đăng nhập</button>
+
+        <div class="switch" onclick="showRegister()">
+            Chưa có tài khoản? Đăng ký
+        </div>
+
+    </div>
+
+    <!-- REGISTER -->
+    <div id="registerForm" style="display:none;">
+
+        <div class="input-box">
+            <input type="text" id="regUser" placeholder="Tên tài khoản">
+        </div>
+
+        <div class="input-box">
+            <input type="password" id="regPass" placeholder="Mật khẩu">
+        </div>
+
+        <button class="btn" onclick="register()">
+            Đăng ký
+        </button>
+
+        <div class="switch" onclick="showLogin()">
+            Đã có tài khoản? Đăng nhập
+        </div>
+
+    </div>
+
+    <div class="message" id="msg"></div>
+
+</div>
+
+<script>
+
+/* dữ liệu fake */
+let savedUser = "admin";
+let savedPass = "123456";
+
+/* chuyển form */
+function showRegister(){
+    document.getElementById("loginForm").style.display="none";
+    document.getElementById("registerForm").style.display="block";
+    document.getElementById("formTitle").innerHTML="Đăng ký";
+    document.getElementById("msg").innerHTML="";
+}
+
+function showLogin(){
+    document.getElementById("registerForm").style.display="none";
+    document.getElementById("loginForm").style.display="block";
+    document.getElementById("formTitle").innerHTML="Đăng nhập";
+    document.getElementById("msg").innerHTML="";
+}
+
+/* đăng ký */
+function register(){
+
+    let user = document.getElementById("regUser").value;
+    let pass = document.getElementById("regPass").value;
+    let msg = document.getElementById("msg");
+
+    if(user==="" || pass===""){
+        msg.innerHTML="⚠️ Nhập đầy đủ thông tin";
+        msg.className="message error";
+        return;
+    }
+
+    savedUser = user;
+    savedPass = pass;
+
+    msg.innerHTML="✅ Đăng ký thành công!";
+    msg.className="message success";
+
+    setTimeout(()=>{
+        showLogin();
+    },1000);
+}
+
+/* đăng nhập */
+function login(){
+
+    let user = document.getElementById("loginUser").value;
+    let pass = document.getElementById("loginPass").value;
+    let msg = document.getElementById("msg");
+
+    if(user === savedUser && pass === savedPass){
+
+        msg.innerHTML="✨ Đăng nhập thành công!";
+        msg.className="message success";
+
+        setTimeout(()=>{
+
+            /* chuyển website */
+            window.location.href = "https://my509.github.io/animehub/";
+
+        },1500);
+
+    }else{
+
+        msg.innerHTML="❌ Sai tài khoản hoặc mật khẩu";
+        msg.className="message error";
+    }
+}
+
+/* tạo sao */
+const stars = document.getElementById("stars");
+
+for(let i=0;i<80;i++){
+
+    let star = document.createElement("div");
+    star.classList.add("star");
+
+    star.style.left = Math.random()*100+"%";
+    star.style.top = Math.random()*100+"%";
+
+    star.style.animationDuration =
+    (Math.random()*5+3)+"s";
+
+    star.style.opacity = Math.random();
+
+    stars.appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
